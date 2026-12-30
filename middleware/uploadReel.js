@@ -1,17 +1,5 @@
-import multer from "multer";
-import { CloudinaryStorage } from "multer-storage-cloudinary";
-import cloudinary from "./clodnary.js";
+import { createUploader } from "./uploadPost.js";
 
-const reelStorage = new CloudinaryStorage({
-    cloudinary: cloudinary,
-    params: {
-        folder: "uploads/reel",
-        resource_type: "auto",
-        allowed_formats: ["jpg", "png", "jpeg", "webp", "mp4", "mov", "avi", "mkv"]
-    }
-});
-
-const reelUpload = multer({ storage: reelStorage });
+const reelUpload = createUploader("uploads/reel", "uploads/reel");
 
 export default reelUpload;
-
